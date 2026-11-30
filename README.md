@@ -4,25 +4,21 @@
 
 ### Cross-Domain Satellite Video Multi-Object Tracking via Semantic and Probabilistic Modeling
 
-**Haoxiang Chen, Wei Zhao, and Rufei Zhang**
-
-Beihang University · Beijing Institute of Control and Electronics Technology
-
-[Overview](#overview) · [Code](#code) · [Datasets](#datasets) · [Results](#results) · [Model Weights](#model-weights) · [Citation](#citation)
+[Overview](#overview) · [Code](#code) · [Datasets](#datasets) · [Results](#results) · [Model Weights](#model-weights)
 
 </div>
 
 Official repository for **SPITrack: Scene Semantics and Probabilistic Inference for Tracking**.
 
-> **Code and datasets are available. Trained model weights will be released after the paper is accepted.**
+> **Code and datasets are distributed via Baidu Netdisk. Trained model weights will be released after the paper is accepted.**
 
 ## Release Status
 
 | Resource | Status |
 | :--- | :--- |
-| Detection code | Available: [det.zip](./det.zip) |
-| Tracking code | Available: [mot.zip](./mot.zip) |
-| Benchmark datasets | Available |
+| Detection code | Distributed via Baidu Netdisk; download link pending |
+| Tracking code | Distributed via Baidu Netdisk; download link pending |
+| Benchmark datasets | Available via Baidu Netdisk |
 | Trained model weights | To be released after paper acceptance |
 
 ## Overview
@@ -47,16 +43,18 @@ The detection branch builds on LAE-DINO with a Swin-T backbone and a frozen BERT
 
 ## Code
 
-The implementation is distributed as two archives in this repository:
+The detection and tracking implementations are distributed as separate archives through **Baidu Netdisk**:
 
-| Component | Download | Description |
-| :--- | :--- | :--- |
-| Detection | [det.zip](./det.zip) | Detection implementation for the SPITrack detection branch. |
-| Tracking | [mot.zip](./mot.zip) | Tracking implementation for the SPITrack tracking branch. |
+| Component | Download | Extraction code | Description |
+| :--- | :--- | :--- | :--- |
+| Detection | Link to be added | To be added | Detection implementation for the SPITrack detection branch. |
+| Tracking | Link to be added | To be added | Tracking implementation for the SPITrack tracking branch. |
 
 Download and extract both archives before configuring the execution environment and dataset paths.
 
 ## Datasets
+
+The benchmark datasets are provided through **Baidu Netdisk**.
 
 We provide two cross-domain vehicle tracking benchmarks with a shared unseen satellite target domain:
 
@@ -102,61 +100,12 @@ Relative to HybridSORT + Cauvis, SPITrack improves HOTA by **6.29 points on D2S-
 
 FPS measures end-to-end detection and tracking speed on a single **NVIDIA GeForce RTX 4090 D** under the hardware and input settings described in the paper. See the manuscript for the full comparison and ablation studies.
 
-## Reproduction
-
-1. Download and extract [det.zip](./det.zip) and [mot.zip](./mot.zip).
-2. Prepare the source and target datasets according to the benchmark protocol above.
-3. Train the detection branch on the selected source domain and generate the source-domain detections needed for probability-model training.
-4. Train the CNPF models using the same source domain.
-5. Run the detector and tracking branch on the unseen target domain with all model and tracking settings fixed.
-6. Evaluate detection with AP50 and AP30, and tracking with HOTA, DetA, AssA, LocA, MOTA, IDF1, and IDs.
-
-<details>
-<summary><strong>Key settings reported in the paper</strong></summary>
-
-| Component | Setting | Value |
-| :--- | :--- | :--- |
-| Detection | Backbone / text encoder | Swin-T / frozen BERT |
-| Detection | Input size | 1,024 pixels |
-| Detection | Optimizer / epochs / batch size | AdamW / 12 / 16 |
-| Detection | Learning rate | 1e-5 for the backbone; 1e-4 for other trainable parameters |
-| Detection | Weight decay | 1e-4 |
-| Detection | Confidence threshold / maximum detections | 0.1 / 300 per frame |
-| SSAC | Positive / negative correction weights | 1 / 1 |
-| CNPF | Optimizer / epochs / batch size | AdamW / 100 / 1,024 |
-| CNPF | Learning rate / weight decay | 1e-4 / 1e-4 |
-| CNPF | Numerical integration | Fourth-order Runge-Kutta, 8 fixed steps |
-| Tracking | Weighted samples per object | 32 |
-| Tracking | Maximum retained hypotheses | 32 |
-| Tracking | Hypothesis pruning threshold | 1e-4 |
-| Tracking | Maximum missed-detection count | 30 |
-
-When training on the drone source domain, the paper uses Mosaic augmentation with 16 images per mosaic and per-image scale factors in [0.6, 1.2].
-
-</details>
-
 ## Model Weights
 
 **Trained model weights are not included in the current release. They will be made publicly available after the paper is accepted.**
 
 This applies to the trained detection and probability-model checkpoints. Download links will be added to this repository when the weights are released.
 
-## Citation
-
-If you find this work useful, please cite our manuscript. The entry below uses the current manuscript title; publication details will be updated when available.
-
-```bibtex
-@misc{chen_spitrack,
-  title  = {Cross-Domain Satellite Video Multi-Object Tracking via Semantic and Probabilistic Modeling},
-  author = {Chen, Haoxiang and Zhao, Wei and Zhang, Rufei},
-  note   = {Manuscript}
-}
-```
-
 ## Acknowledgments
 
 We thank the authors of LAE-DINO and Grounding DINO, the contributors to labeled random finite set tracking, and the providers of VisDrone, UAVDT, VISO, and SDM-Car for their work and resources.
-
-## Contact
-
-For questions about this work, please contact **Haoxiang Chen** at [hxchen1230@buaa.edu.cn](mailto:hxchen1230@buaa.edu.cn).
