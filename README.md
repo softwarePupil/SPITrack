@@ -4,7 +4,7 @@
 
 ### Cross-Domain Satellite Video Multi-Object Tracking via Semantic and Probabilistic Modeling
 
-[Overview](#overview) · [Code](#code) · [Datasets](#datasets) · [Results](#results) · [Model Weights](#model-weights)
+[Download](#download) · [Overview](#overview) · [Code](#code) · [Datasets](#datasets) · [Results](#results) · [Model Weights](#model-weights)
 
 </div>
 
@@ -16,10 +16,17 @@ Official repository for **SPITrack: Scene Semantics and Probabilistic Inference 
 
 | Resource | Status |
 | :--- | :--- |
-| Detection code | Distributed via Baidu Netdisk; download link pending |
-| Tracking code | Distributed via Baidu Netdisk; download link pending |
-| Benchmark datasets | Available via Baidu Netdisk |
+| Detection code | Available: [Download](#download) |
+| Tracking code | Available: [Download](#download) |
+| Benchmark datasets | Available: [Download](#download) |
 | Trained model weights | To be released after paper acceptance |
+
+## Download
+
+The detection code (`det.zip`), tracking code (`mot.zip`), and benchmark datasets are provided through a **single Baidu Netdisk share** containing three files.
+
+- **Download:** [Code and datasets (Baidu Netdisk)](https://pan.baidu.com/s/18nDfuCrAM0PcOO_XpKo8gg?pwd=yan5)
+- **Extraction code:** `yan5`
 
 ## Overview
 
@@ -43,18 +50,18 @@ The detection branch builds on LAE-DINO with a Swin-T backbone and a frozen BERT
 
 ## Code
 
-The detection and tracking implementations are distributed as separate archives through **Baidu Netdisk**:
+The detection and tracking implementations are included in the shared [Baidu Netdisk download](#download):
 
-| Component | Download | Extraction code | Description |
-| :--- | :--- | :--- | :--- |
-| Detection | Link to be added | To be added | Detection implementation for the SPITrack detection branch. |
-| Tracking | Link to be added | To be added | Tracking implementation for the SPITrack tracking branch. |
+| Component | Archive | Description |
+| :--- | :--- | :--- |
+| Detection | `det.zip` | Detection implementation for the SPITrack detection branch. |
+| Tracking | `mot.zip` | Tracking implementation for the SPITrack tracking branch. |
 
 Download and extract both archives before configuring the execution environment and dataset paths.
 
 ## Datasets
 
-The benchmark datasets are provided through **Baidu Netdisk**.
+The benchmark datasets are included in the same [Baidu Netdisk download](#download) as the code. The extraction code is listed in the [Download](#download) section.
 
 We provide two cross-domain vehicle tracking benchmarks with a shared unseen satellite target domain:
 
