@@ -25,8 +25,8 @@ Official repository for **SPITrack: Scene Semantics and Probabilistic Inference 
 
 The detection code (`det.zip`), tracking code (`mot.zip`), and benchmark datasets are provided through a **single Baidu Netdisk share** containing three files.
 
-- **Download:** [Code and datasets (Baidu Netdisk)](https://pan.baidu.com/s/18nDfuCrAM0PcOO_XpKo8gg?pwd=yan5)
-- **Extraction code:** `yan5`
+- **Download:** [Code and datasets (Baidu Netdisk)](https://pan.baidu.com/s/17Mq1hy4gN3QiECMoEXbvMg?pwd=wuib)
+- **Extraction code:** `wuib`
 
 ## Overview
 
@@ -91,21 +91,6 @@ All sequences provide vehicle bounding boxes and cross-frame identity annotation
 - Use target-domain images and annotations exclusively for evaluation.
 - Keep the architecture and tracking parameters fixed during target-domain evaluation.
 - Preserve the original timestamps when computing elapsed time for motion modeling.
-
-## Results
-
-The following results are reported in the manuscript. Higher HOTA, MOTA, and IDF1 are better; fewer identity switches (IDs) are better.
-
-| Benchmark | Method | HOTA ↑ | MOTA ↑ | IDF1 ↑ | IDs ↓ | FPS ↑ |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| D2S-VT | HybridSORT + Cauvis | 35.20 | 15.23 | 46.01 | 1,469 | 4 |
-| D2S-VT | **SPITrack (Ours)** | **41.49** | **34.36** | **55.75** | **669** | **8** |
-| S2S-VT | HybridSORT + Cauvis | 40.31 | 29.72 | 50.51 | 871 | 4 |
-| S2S-VT | **SPITrack (Ours)** | **45.35** | **36.41** | **57.45** | **606** | **8** |
-
-Relative to HybridSORT + Cauvis, SPITrack improves HOTA by **6.29 points on D2S-VT** and **5.04 points on S2S-VT**.
-
-FPS measures end-to-end detection and tracking speed on a single **NVIDIA GeForce RTX 4090 D** under the hardware and input settings described in the paper. See the manuscript for the full comparison and ablation studies.
 
 ## Model Weights
 
